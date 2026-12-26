@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cellulum BioGrid — Daily 4×4 Biology Puzzle</title>
+  <meta name="description" content="Daily 4x4 biology grouping puzzle by Cellulum. Sort 16 terms from nature, anatomy, genetics, and life sciences into 4 hidden categories." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient bioluminescent backdrop for frosted glass refraction -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="topbar glass">
+    <a href="https://cellulum.in/" class="brand" aria-label="Cellulum BioGrid Home">
+      <svg class="brand-logo" viewBox="0 0 36 36" width="30" height="30" aria-hidden="true">
+        <defs>
+          <linearGradient id="cellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2dd4bf" />
+            <stop offset="100%" stop-color="#0284c7" />
+          </linearGradient>
+        </defs>
+        <path d="M18 3 L31 10.5 L31 25.5 L18 33 L5 25.5 L5 10.5 Z" fill="url(#cellGrad)" fill-opacity="0.22" stroke="url(#cellGrad)" stroke-width="2.2" stroke-linejoin="round" />
+        <circle cx="18" cy="18" r="6.2" fill="url(#cellGrad)" />
+        <circle cx="16.2" cy="16.2" r="2" fill="#ffffff" fill-opacity="0.7" />
+        <circle cx="25.5" cy="13.5" r="1.8" fill="#5eead4" />
+        <circle cx="11" cy="23" r="1.5" fill="#7dd3fc" />
+      </svg>
+      <strong>Cellulum</strong>
+      <span class="badge">BIOGRID</span>
+    </a>
+    <div class="top-actions">
+      <button type="button" id="btn-archive" class="icon-btn btn-archive" title="Puzzle Archive" aria-label="Open Puzzle Archive">
+        <span class="btn-icon">📅</span><span class="btn-text">Archive</span>
+      </button>
+      <button type="button" id="btn-help" class="icon-btn" title="How to Play" aria-label="How to Play">?</button>
+      <button type="button" id="btn-theme" class="icon-btn" title="Toggle Light / Dark theme" aria-label="Toggle theme">☀️</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="board-shell glass">
+      <div class="meta-bar">
+        <div>
+          <div class="title-row">
+            <h1 id="puzzle-title">BioGrid #10</h1>
+            <span id="puzzle-tag" class="tag-pill tag-today">TODAY</span>
+          </div>
+          <p class="subtitle">Sort 16 biology terms into 4 hidden categories.</p>
+        </div>
+        <div class="streak-pill" id="streak-pill" title="Daily win streak: solve today's puzzle every day">
+          🔥 <span id="streak-count">0</span>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <!-- Solved category banners (with Cellulum reading links) -->
+      <section id="solved-list" class="solved-list" aria-label="Solved categories"></section>
+
+      <!-- 4x4 Tile Grid -->
+      <section id="grid" class="grid" aria-label="Puzzle tiles"></section>
+
+      <!-- Mistakes tracker -->
+      <div class="mistakes-row">
+        <span>Mistakes remaining</span>
+        <div id="mistakes-dots" class="dots" aria-label="Mistakes remaining"></div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="actions">
+        <button type="button" id="btn-shuffle" class="btn-glass">Shuffle</button>
+        <button type="button" id="btn-deselect" class="btn-glass">Deselect</button>
+        <button type="button" id="btn-submit" class="btn-primary" disabled>Submit</button>
+      </div>
+
+      <!-- Post-game Result & Share Card -->
+      <section id="result-card" class="result-card glass-inner" hidden>
+        <h2 id="result-heading">Solved!</h2>
+        <p id="result-summary" class="subtitle"></p>
+        <pre id="share-preview" class="share-preview"></pre>
+        <div class="result-actions">
+          <button type="button" id="btn-share" class="btn-primary">Copy Share Result</button>
+          <button type="button" id="btn-open-archive-end" class="btn-glass">Play Archive</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- Dedicated Ad Panel (Reserved height prevents layout shift; paste AdSense <ins> inside) -->
+    <aside class="ad-slot glass" aria-label="Sponsored">
+      <span class="ad-label">SPONSORED</span>
+      <div class="ad-body" id="ad-container">
+        <!-- Replace this placeholder div with your Google AdSense <ins class="adsbygoogle"> unit -->
+        <span class="ad-placeholder">Ad Space Reserved (Responsive Banner)</span>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Cellulum Network">
+      <a href="https://cellulum.in/">Cellulum Home</a>
+      <a href="https://notes.cellulum.in/">Study Notes</a>
+      <a href="https://tools.cellulum.in/">Lab Tools</a>
+    </nav>
+  </footer>
+
+  <!-- Archive Modal -->
+  <div id="modal-archive" class="modal-backdrop" hidden>
+    <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="archive-heading">
+      <div class="modal-head">
+        <div>
+          <h2 id="archive-heading">Puzzle Archive</h2>
+          <p id="archive-sub" class="subtitle">Select any unlocked BioGrid to play</p>
+        </div>
+        <button type="button" class="icon-btn modal-close" data-close="modal-archive" aria-label="Close">✕</button>
+      </div>
+      <div id="archive-grid" class="archive-grid"></div>
+    </div>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div id="modal-help" class="modal-backdrop" hidden>
+    <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="help-heading">
+      <div class="modal-head">
+        <h2 id="help-heading">How to Play BioGrid</h2>
+        <button type="button" class="icon-btn modal-close" data-close="modal-help" aria-label="Close">✕</button>
+      </div>
+      <ul class="help-list">
+        <li>Select <strong>4 biology terms</strong> that share a hidden connection, then tap <strong>Submit</strong>.</li>
+        <li>Find all 4 groups without making <strong>4 mistakes</strong>.</li>
+        <li>Tap any solved category's link to read related Cellulum notes or try matching lab tools.</li>
+      </ul>
+      <div class="tier-legend">
+        <span class="legend-chip tier-0">Easy</span>
+        <span class="legend-chip tier-1">Medium</span>
+        <span class="legend-chip tier-2">Tricky</span>
+        <span class="legend-chip tier-3">Devious</span>
+      </div>
+      <p class="archive-foot">A new puzzle unlocks every midnight. Solving today's puzzle builds your 🔥 daily streak.</p>
+    </div>
+  </div>
+
+  <script src="puzzles.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
